@@ -1,0 +1,22 @@
+[user]
+	name = SalzmannJoel
+	email = salzmann.joel@gmail.com
+[credential]
+	helper = /mnt/c/Program\\ Files/Git/mingw64/libexec/git-core/git-credential-manager-core.exe
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[rebase]
+	autoStash = true
+[pull]
+	rebase = true
+[core]
+	excludesfile = /home/joel/config/.gitignore
+[alias]
+	pu = push -u origin @
+	grog = !git log --graph --abbrev-commit --decorate --all --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(dim white) - %an%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n %C(white)%s%C(reset)'
+	undo = reset @~1 --mixed
+	amend = commit --amend
+	amnd = commit --amend --no-edit
